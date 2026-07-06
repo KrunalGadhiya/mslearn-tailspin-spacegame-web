@@ -17,7 +17,7 @@ Ten original, ultra-minimal, deeply addictive game concepts in the spirit of Flo
 Split 100 coins across five chests to beat how yesterday's real players split theirs.
 
 **🧠 Core Mechanic:**
-Once a day, drag to allocate exactly 100 coins across 5 chests, then lock in. Your split is matched against allocations actually submitted by yesterday's cohort — you win each chest where you bid more, and you need 3 of 5. Afterward you see the full crowd histogram, which is exactly the intel you'll scheme over for tomorrow.
+Once a day, allocate exactly 100 coins across 5 chests — tap a chest for +1, hold to pour, swipe between chests to transfer — then lock in. Your split is matched against allocations actually submitted by yesterday's cohort — you win each chest where you bid more, and you need 3 of 5. Afterward you see the full crowd histogram, which is exactly the intel you'll scheme over for tomorrow.
 
 **🔄 Addiction Loop:**
 This is Colonel Blotto — a game-theory classic — casualized. There is no stable winning strategy, only outguessing the crowd, and the crowd *adapts daily* because everyone sees the same histogram you do. The meta breathes on its own with zero content authoring. Streaks, percentile scores ("your split beat 84% of yesterday's players"), and a share card do the Wordle work.
@@ -77,7 +77,7 @@ Daily fold + streaks (see loop above), hint system that shows the *first* fold o
 - Frontend Framework: Svelte (reactive grid state is a natural fit)
 - Rendering: CSS 3D transforms for the fold flap; DOM cells, no canvas
 - Game Logic / State: Immutable `fold(grid, axis, index) → grid` function; a small custom FSM for animation phases
-- Procedural Generation: Reverse generation — start from the solved single-target state and *unfold* N times with random splits; guarantees solvability by construction
+- Procedural Generation: Reverse generation — start from the solved single-target state and *unfold* N times with random splits; guarantees solvability by construction, with splits capped so no stack ever exceeds two digits (cells stay readable at thumb size)
 - Backend (if needed): Supabase for daily puzzle + streaks
 - AI-Assisted Build Path: Have the AI write and unit-test the fold/unfold matrix math first (pure functions, easy to verify), then generate the Svelte UI around it; v0 for the level-select chrome
 - Deployment: Vercel
@@ -143,7 +143,7 @@ Classic Simon escalation but inverted, which makes your brain itch in a new way 
 When you nail a gap, the missing beat *plays* — so a perfect round means you and the game complete the melody together. That's an unusually musical reward for a memory game. Each correct tap: circle blooms + haptic + tone.
 
 **🎨 Visual Language:**
-A single row (later ring) of dots on black. Beats pulse warm amber; your filled silences bloom cool cyan; a completed round does a full-ring shimmer. Works fully muted — the visuals carry the rhythm — but audio (Web Audio oscillator, zero assets) doubles the pleasure.
+A single row (later ring) of dots on black. Beats pulse warm amber; your filled silences bloom cool cyan; a completed round does a full-ring shimmer. Works fully muted — the visuals carry the rhythm — but audio (Web Audio oscillator, zero assets) doubles the pleasure. A high-contrast mode (WCAG-AA color pair plus distinct dot shapes for the two voices) ships at launch, since muted play makes the visuals the sole channel.
 
 **📈 Progression System:**
 Longer patterns → faster tempo → two interleaved voices (amber and violet, fill only one voice's gaps) → syncopation (half-beat slots) → "drift" mode where the tempo subtly accelerates mid-pattern.
@@ -173,7 +173,7 @@ Every rhythm and memory game rewards tapping *on* the signal. HUSH is the first 
 Carve a two-color map into equal-sized districts so your color wins the most of them — even when it has fewer cells.
 
 **🧠 Core Mechanic:**
-A grid of amber and violet cells. Drag to draw contiguous districts of exactly N cells; when a district closes, it votes for whichever color holds its majority and locks in. Win a majority of districts. The kicker: your color is usually outnumbered overall, so you must pack the opponent's cells into a few throwaway districts and spread yours thin — gerrymandering as pure abstract puzzle.
+A grid of amber and violet cells. Paint a contiguous district of exactly N cells by dragging through cells (the selection snaps whole-cell-by-whole-cell, Flow Free-style — never free-drawn) or tapping them one at a time; when a district reaches size N, it seals, votes for whichever color holds its majority, and locks in. Win a majority of districts. The kicker: your color is usually outnumbered overall, so you must pack the opponent's cells into a few throwaway districts and spread yours thin — gerrymandering as pure abstract puzzle.
 
 **🔄 Addiction Loop:**
 "I won 4–1 with 38% of the vote" is an inherently shareable, slightly wicked brag — the daily map's share card writes itself. Losses are legible (that one district flipped by a single cell), pars reward winning with the *smallest possible* vote share, and the forbidden-strategy theme gives it built-in talkability that no neutral puzzle gets.
@@ -257,7 +257,7 @@ Swipe to move your dot one cell at a time. Each visited cell catches fire with a
 The end of every attempt is a visible near-miss: "the whole board was lit except that one corner that died two moves ago." Because the failure is spatial and legible, the improved route is always *almost* in your grasp. Move-count par ratings drive optimization replays.
 
 **😌 Satisfaction Triggers:**
-The board breathing between orange and black as your trail decays behind you is inherently beautiful. The win moment — final cell ignites and the whole grid flares to full brightness at once — is a screen-wide payoff earned by pure planning. Warm haptic crescendo.
+The board breathing between orange and black as your trail decays behind you is inherently beautiful. The win moment — final cell ignites and the whole grid flares to full brightness at once — is a screen-wide payoff earned by pure planning. Warm haptic crescendo. On a loss, the board freezes for 1.5 seconds — dead cells dim to gray, surviving cells hold bright orange — a visual autopsy that shows exactly how close you were and loads the next attempt.
 
 **🎨 Visual Language:**
 Black grid; visited cells glow ember-orange and dim through a 9-step gradient (opacity mapping — one CSS variable per cell). Your dot is white-hot. Victory flare is a single full-screen brightness pulse.
@@ -313,7 +313,7 @@ The strongest on this list: daily + streaks + share-grid is a proven viral flywh
 - Game Logic / State: Rules as predicate functions `(tile) → bool` in a registry; generator picks a rule, samples 24 satisfying tiles + 1 violator, then *verifies no other tile accidentally violates a simpler rule* (the uniqueness check is the secret sauce)
 - Procedural Generation: Constraint sampling + rejection; property-test that exactly one tile is a violator under the chosen rule and no rule in the registry gives an ambiguous answer
 - Backend (if needed): Supabase (daily seed, streaks, share stats)
-- AI-Assisted Build Path: AI excels at writing predicate libraries and property tests; prompt for 30 rule predicates + an ambiguity checker, then v0 the Wordle-style shell (stats modal, share sheet) which is a fully commoditized UI
+- AI-Assisted Build Path: AI excels at writing predicate libraries and property tests; prompt for 30 rule predicates + an ambiguity checker, and demand a concrete test suite: "generate 1,000 boards; assert exactly 1 tile violates the target rule and 0 tiles violate any other rule in the registry." Then v0 the Wordle-style shell (stats modal, share sheet) which is a fully commoditized UI
 - Deployment: Vercel
 - Mobile Wrapping: PWA (share-sheet is the growth engine — stay in the browser)
 - Estimated Build Time with AI: MVP in 2–3 days
@@ -329,7 +329,7 @@ Daily-puzzle games are almost all *knowledge* games (words, trivia, geography). 
 A stain spreads across the grid every second — draw a handful of walls to trap it before it reaches the edge.
 
 **🧠 Core Mechanic:**
-An ink blot grows each tick (cellular automaton: every stained cell stains its neighbors). You have a budget of wall segments — drag along cell edges to place them, mid-spread, in real time. The round ends when the stain is sealed (score = cells saved) or it bleeds off the board (bust).
+An ink blot grows each tick (cellular automaton: every stained cell stains its neighbors). You have a budget of wall segments — place one by tapping or swiping *across* the boundary between two cells (every edge has a generous invisible hit zone; walls snap discretely, never traced), mid-spread, in real time. The round ends when the stain is sealed (score = cells saved) or it bleeds off the board (bust).
 
 **🔄 Addiction Loop:**
 It's the firefighter fantasy in 30-second sips. Every loss is a visible autopsy — the exact gap it slipped through stays highlighted — so retries feel like unfinished business. Endless mode keeps spawning new blots while old walls decay: a plate-spinning score chase. A short "survey phase" before each blot starts (see the terrain, plan your stand) doubles as the natural break between rounds.
@@ -348,7 +348,7 @@ Daily blot (seeded growth pattern, compare cells-saved), ink/paper cosmetic them
 
 **🛠️ Recommended Tech Stack (AI-Buildable):**
 - Frontend Framework: Vanilla TS or Preact
-- Rendering: Canvas 2D for the blot (cheap at any size), DOM/SVG overlay for wall-drawing input
+- Rendering: DOM grid for the blot (a casual-sized CA is a few hundred divs; the ink wobble is CSS `border-radius` + `scale` on active cells), SVG overlay for wall placement — no canvas, keeping the whole build in AI-strongest DOM/CSS territory
 - Game Logic / State: CA step function on a 2D array; walls live on the *edge graph* (the one design subtlety); fixed-tick loop
 - Procedural Generation: Seeded growth-bias noise so each blot has personality (leans left, spirals, splits)
 - Backend (if needed): None; Workers KV for daily seeds later
@@ -391,13 +391,24 @@ Daily maze + streaks, a stats page charting your "memory horizon" over time (a b
 - Game Logic / State: Comically simple — a position ring-buffer; render `buffer[now − delay]`; true position lives only in state
 - Procedural Generation: Standard maze generation (recursive backtracker) + BFS for par; difficulty = maze length × delay
 - Backend (if needed): None; Worker KV for daily seeds
-- AI-Assisted Build Path: Maze generation and BFS are the most AI-reliable algorithms that exist; the delay buffer is five lines — this is a one-day build where all remaining effort goes into haptic/audio feedback tuning
+- AI-Assisted Build Path: Maze generation and BFS are the most AI-reliable algorithms that exist; the delay buffer is five lines. Prompt precisely to avoid the one likely bug: "the true position updates instantly in state; the UI renders `buffer[now − delay]` as a pure offset — never queue inputs" — so rapid swipes can't desync logic from render. Remaining effort goes into haptic/audio feedback tuning
 - Deployment: Netlify
 - Mobile Wrapping: PWA; Capacitor if haptics prove core (they will)
 - Estimated Build Time with AI: MVP in 1–2 days
 
 **⚡ Why It's Unique:**
 Games have hidden the *map* for decades (fog of war) but never hidden *you in time*. Latency-as-mechanic is unclaimed design space, and because the challenge is simulation in working memory, it earns the "makes you smarter" positioning that brain-training apps charge for — with one five-line trick.
+
+---
+
+## 📱 Mobile Ship Checklist
+
+Cross-cutting rules that apply to every game at ship time — none of them change any design, all of them prevent uninstalls:
+
+- **Discrete inputs only.** Every touch interaction snaps to cells, edges, or slots with hit zones of at least ~44px. No free-drawing, no precision tracing — if a gesture can be replaced by a tap or a snapped swipe, it must be.
+- **Banner ads get reserved layout space.** The banner lives in its own container outside the playfield (playfield sized to the remaining viewport) — never overlaid on gameplay, never a "dead zone" that silently eats taps.
+- **Input locks during breathers.** In real-time games (SPILL, THE WELL, LOW TIDE), touch input is disabled for the moment an interstitial loads or the banner refreshes during a break phase — a run must never die to an ad appearing mid-swipe.
+- **Haptics and audio are enhancements, never information channels of last resort** — every signal they carry also appears visually (ECHO's wall-bonk is the deliberate exception, and it gets a visual-flash accessibility fallback in settings).
 
 ---
 
