@@ -23,13 +23,13 @@ Once a day, drag to allocate exactly 100 coins across 5 chests, then lock in. Yo
 This is Colonel Blotto — a game-theory classic — casualized. There is no stable winning strategy, only outguessing the crowd, and the crowd *adapts daily* because everyone sees the same histogram you do. The meta breathes on its own with zero content authoring. Streaks, percentile scores ("your split beat 84% of yesterday's players"), and a share card do the Wordle work.
 
 **😌 Satisfaction Triggers:**
-The reveal is paced chest-by-chest like a slot machine — bid bars unmask one at a time, with near-ties (51 vs 50) landing as gasps. Beating the crowd with a weird asymmetric split (0/0/34/33/33) feels like a heist. Post-game, seeing your exact split sitting in a sparse region of the histogram = "I read them perfectly."
+The reveal is paced chest-by-chest like a slot machine — bid bars unmask one at a time, with near-ties (51 vs 50) landing as gasps. Beating the crowd with a weird asymmetric split (0/0/34/33/33) feels like a heist. Post-game, seeing your exact split sitting in a sparse region of the histogram = "I read them perfectly." A templated insight line computed from the histogram ("you lost chest 3 by two coins; 61% of players over-bid chest 1") turns every loss into tomorrow's plan.
 
 **🎨 Visual Language:**
 Five vertical bars on a dark field, one gold coin counter, a single drag gesture to pour coins between bars. Reveal: opponent bars rise from below each of yours, the higher bar glows, the chest tips toward the winner. All CSS transitions.
 
 **📈 Progression System:**
-Weekday variants keep the single mechanic fresh: weighted chests (win the 5-pointer, lose the 1-pointers), a 4-chest sudden-death Friday, "lowest unique bid wins" Sundays. Difficulty is emergent — the crowd itself gets sharper over time.
+Weekday variants keep the single mechanic fresh: weighted chests (win the 5-pointer, lose the 1-pointers), a 4-chest sudden-death Friday, "lowest unique bid wins" Sundays, and restricted boards (you may bid on only 4 of the 5 chests — a network-Blotto twist that upends whatever equilibrium the crowd has learned). Difficulty is emergent — the crowd itself gets sharper over time.
 
 **🏆 Monetization-Ready Hook:**
 The strongest possible fit for ads and light IAP: exactly one round per day (guaranteed daily impression), archive access to past days, streak insurance, and a percentile-history stats page behind a one-time unlock.
@@ -68,7 +68,7 @@ The fold animation itself — a CSS 3D `rotateX/rotateY` flap slapping down, num
 Off-white "paper" cells with ink-blue numerals, subtle crease shadows on fold lines. Folded stacks show a slim edge highlight so you can read depth. Everything is one `transform-origin` trick — no engine.
 
 **📈 Progression System:**
-3×3 grids with 2 folds → 5×5 with 5 folds → negative numbers (subtractive cells) → multiplier cells (×2 on overlap) → "blackout" cells that must end covered.
+3×3 grids with 2 folds → 5×5 with 5 folds → negative numbers (subtractive cells) → multiplier cells (×2 on overlap) → "blackout" cells that must end covered → **Order mode**: sums are ignored and you must fold the panels into a 1-through-8 stack (classic map-folding combinatorics — the fold engine already tracks layers) → stack levels where the final pile must hold a set of non-repeating digits.
 
 **🏆 Monetization-Ready Hook:**
 Daily fold + streaks (see loop above), hint system that shows the *first* fold only, cosmetic paper textures. Short levels (<90s) give frequent natural ad slots.
@@ -107,7 +107,7 @@ Watching the flood wash exactly where you channeled it — a BFS fill animated c
 Sand-tan grid, deep-teal water that sweeps in with a staggered CSS transition (cells fill in BFS order with 30ms delays — reads as a wave for free), slate-gray rounded stones, tiny triangle huts. Dark mode: night beach, moonlit water.
 
 **📈 Progression System:**
-One tide → multiple tides from different edges → porous stones (block only one tide, then erode) → rising tide levels that overtop single-height stones → simultaneous fill-this / protect-that goals.
+One tide → multiple tides from different edges → underground springs that open new flood origins mid-level (always telegraphed one tide in advance — surprise would break the game's see-it-coming fairness) → porous stones (block only one tide, then erode) → rising tide levels that overtop single-height stones → simultaneous fill-this / protect-that goals.
 
 **🏆 Monetization-Ready Hook:**
 Stone-skin cosmetics, a "king tide" daily challenge, undo tokens.
@@ -146,7 +146,7 @@ When you nail a gap, the missing beat *plays* — so a perfect round means you a
 A single row (later ring) of dots on black. Beats pulse warm amber; your filled silences bloom cool cyan; a completed round does a full-ring shimmer. Works fully muted — the visuals carry the rhythm — but audio (Web Audio oscillator, zero assets) doubles the pleasure.
 
 **📈 Progression System:**
-Longer patterns → faster tempo → two interleaved voices (amber and violet, fill only one voice's gaps) → syncopation (half-beat slots) → "drift" mode where the tempo subtly accelerates mid-pattern.
+Longer patterns → faster tempo → two interleaved voices (amber and violet, fill only one voice's gaps) → syncopation (half-beat slots) → long rests (3+ beats of dead silence you must count through on your internal metronome — the generator's "no long gaps" musicality rule deliberately relaxed as a late-game spike) → sustained rests you must press and *hold* for their exact duration → "drift" mode where the tempo subtly accelerates mid-pattern.
 
 **🏆 Monetization-Ready Hook:**
 Daily pattern with shareable streak, sound-pack cosmetics (each is just different oscillator settings — free to make).
@@ -185,7 +185,7 @@ A district sealing and flash-filling with its winner's color is the core dopamin
 A dot-grid map in two desaturated tones on off-white; your boundary strokes are thick ink lines that "snap" cell-by-cell as you drag. Sealed districts tint to their winner with a paper-stamp thunk. Zero chrome — the map is the whole screen.
 
 **📈 Progression System:**
-Small maps with generous margins → tighter minorities (45% → 38% → 34%, approaching the theoretical floor) → lakes and mountains (uncarvable cells that break easy shapes) → gray "abstain" cells → three-party maps where pluralities win.
+Small maps with generous margins → tighter minorities (45% → 38% → 34%, approaching the theoretical floor) → lakes and mountains (uncarvable cells that break easy shapes) → gray "abstain" cells → even-sized districts with a no-ties rule (an absolute majority must be secured in every district — ties void the district) → three-party maps where pluralities win.
 
 **🏆 Monetization-Ready Hook:**
 Daily map with vote-share leaderboard ("who won with the least support?"), archive access, hint = reveal one optimal district. The theme is press-bait — a gerrymandering puzzle gets written about.
