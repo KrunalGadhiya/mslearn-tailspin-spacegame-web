@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Unit 3606 — 5 Defries St, Toronto | River &amp; Fifth | Make an Offer</title>
   <meta name="description" content="Rare 36th-floor 1+Den at River & Fifth with unobstructed dual views of Lake Ontario and the Downtown Toronto skyline. Steps to the future Ontario Line. Offers welcome now." />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <!-- Fallback CSP for hosts that ignore _headers/vercel.json (frame-ancestors can't be set via meta — that's covered by the header files) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'" />
 
   <!-- Compiled Tailwind CSS (see tailwind.css — rebuild with Tailwind CLI if you edit classes) -->
   <link rel="stylesheet" href="./tailwind.css" />
@@ -44,7 +47,7 @@
       <a href="#top" class="font-display text-lg sm:text-xl text-gold-light tracking-wide">3606 · River &amp; Fifth</a>
       <div class="hidden md:flex items-center gap-6 text-sm text-slate-300">
         <a href="#unit" class="hover:text-gold-light transition">The Unit</a>
-        <a href="#tour" class="hover:text-gold-light transition">3D Tour</a>
+        <a href="#gallery" class="hover:text-gold-light transition">Gallery</a>
         <a href="#views" class="hover:text-gold-light transition">The Views</a>
         <a href="#location" class="hover:text-gold-light transition">Location</a>
       </div>
@@ -72,8 +75,8 @@
           <a href="#offer" class="inline-flex justify-center items-center rounded-full bg-gold text-ink font-semibold px-8 py-4 text-base hover:bg-gold-light transition shadow-xl shadow-gold/25">
             Make an Offer Today →
           </a>
-          <a href="#tour" class="inline-flex justify-center items-center rounded-full border border-white/25 text-white font-medium px-8 py-4 text-base hover:border-gold-light hover:text-gold-light transition">
-            Walk Through in 3D
+          <a href="#gallery" class="inline-flex justify-center items-center rounded-full border border-white/25 text-white font-medium px-8 py-4 text-base hover:border-gold-light hover:text-gold-light transition">
+            See the Photos
           </a>
         </div>
         <!-- Quick stats -->
@@ -141,34 +144,40 @@
       </div>
     </section>
 
-    <!-- ============ 3. 3D VIRTUAL TOUR ============ -->
-    <section id="tour" class="py-20 sm:py-28" aria-label="3D virtual tour">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center">
-        <p class="text-gold uppercase tracking-[0.3em] text-xs mb-3">Immersive Walkthrough</p>
-        <h2 class="font-display text-3xl sm:text-5xl text-white">Tour Unit 3606 in 3D — right now.</h2>
-        <p class="mt-4 text-slate-400 max-w-xl mx-auto">Can't visit today? Walk every square foot from your phone. Then come see the views in person.</p>
-
-        <!-- Responsive 16:9 iframe placeholder — paste your Matterport / Polycam embed src below -->
-        <div class="mt-10 relative w-full overflow-hidden rounded-3xl border border-gold/30 shadow-2xl shadow-black/50" style="aspect-ratio: 16 / 9;">
-          <iframe
-            src=""
-            title="3D virtual tour of Unit 3606 — 5 Defries Street"
-            class="absolute inset-0 h-full w-full"
-            frameborder="0"
-            allow="fullscreen; xr-spatial-tracking"
-            allowfullscreen
-            loading="lazy"></iframe>
-          <!-- Placeholder overlay: DELETE this div once the embed src above is set -->
-          <div class="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-ink-card">
-            <svg class="w-14 h-14 text-gold" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" />
-            </svg>
-            <p class="text-slate-300 font-medium">3D Virtual Tour</p>
-            <p class="text-xs text-slate-500">Paste your Matterport / Polycam embed URL into the iframe <code class="text-gold-light">src</code></p>
-          </div>
+    <!-- ============ 3. PHOTO GALLERY ============ -->
+    <section id="gallery" class="py-20 sm:py-28" aria-label="Photo gallery">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="text-center">
+          <p class="text-gold uppercase tracking-[0.3em] text-xs mb-3">The Gallery</p>
+          <h2 class="font-display text-3xl sm:text-5xl text-white">See Unit 3606 for yourself.</h2>
+          <p class="mt-4 text-slate-400 max-w-xl mx-auto">Every angle, every view — then come experience it in person.</p>
         </div>
 
-        <a href="#offer" class="mt-8 inline-block text-gold-light underline underline-offset-4 hover:text-gold transition">Seen enough? Make your offer →</a>
+        <!-- PHOTO PLACEHOLDERS: for each figure, drop your photo into an images/ folder and replace
+             the inner div with e.g. <img src="images/living-room.jpg" alt="Living room with lake view"
+             class="absolute inset-0 h-full w-full object-cover" loading="lazy" />                      -->
+        <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <figure class="relative overflow-hidden rounded-3xl border border-white/10" style="aspect-ratio: 4 / 3; background: linear-gradient(200deg, #2b3d54, #131c28);">
+            <figcaption class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-ink/90 to-transparent px-5 pt-10 pb-4 text-sm text-slate-200">Living Room · Lake View</figcaption>
+          </figure>
+          <figure class="relative overflow-hidden rounded-3xl border border-white/10" style="aspect-ratio: 4 / 3; background: linear-gradient(160deg, #3d3422, #14100b);">
+            <figcaption class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-ink/90 to-transparent px-5 pt-10 pb-4 text-sm text-slate-200">Skyline at Dusk</figcaption>
+          </figure>
+          <figure class="relative overflow-hidden rounded-3xl border border-white/10" style="aspect-ratio: 4 / 3; background: linear-gradient(180deg, #232c38, #10151c);">
+            <figcaption class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-ink/90 to-transparent px-5 pt-10 pb-4 text-sm text-slate-200">Chef's Kitchen</figcaption>
+          </figure>
+          <figure class="relative overflow-hidden rounded-3xl border border-white/10" style="aspect-ratio: 4 / 3; background: linear-gradient(210deg, #2e2a3d, #131019);">
+            <figcaption class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-ink/90 to-transparent px-5 pt-10 pb-4 text-sm text-slate-200">Bedroom</figcaption>
+          </figure>
+          <figure class="relative overflow-hidden rounded-3xl border border-white/10" style="aspect-ratio: 4 / 3; background: linear-gradient(190deg, #24343a, #0f1518);">
+            <figcaption class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-ink/90 to-transparent px-5 pt-10 pb-4 text-sm text-slate-200">Den · Home Office</figcaption>
+          </figure>
+          <figure class="relative overflow-hidden rounded-3xl border border-gold/30" style="aspect-ratio: 4 / 3; background: linear-gradient(170deg, #40392a, #151109);">
+            <figcaption class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-ink/90 to-transparent px-5 pt-10 pb-4 text-sm text-gold-light">The View from the 36th Floor</figcaption>
+          </figure>
+        </div>
+
+        <p class="mt-8 text-center"><a href="#offer" class="text-gold-light underline underline-offset-4 hover:text-gold transition">Seen enough? Make your offer →</a></p>
       </div>
     </section>
 
@@ -263,35 +272,39 @@
 
         <!-- Lead-capture form. Works out-of-the-box on Netlify (data-netlify).
              On Vercel, point action at your form endpoint (e.g. Formspree, API route). -->
-        <form name="offer" method="POST" data-netlify="true" action="#" class="mt-10 bg-ink-card rounded-3xl border border-white/5 p-6 sm:p-10 space-y-6">
+        <form name="offer" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" action="#" class="mt-10 bg-ink-card rounded-3xl border border-white/5 p-6 sm:p-10 space-y-6">
           <input type="hidden" name="form-name" value="offer" />
+          <!-- Honeypot: hidden from humans; bots that fill it are silently rejected -->
+          <p class="hidden" aria-hidden="true">
+            <label>Don't fill this out if you're human: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+          </p>
 
           <div class="grid sm:grid-cols-2 gap-6">
             <div>
               <label for="name" class="block text-sm font-medium text-slate-300 mb-2">Full Name <span class="text-gold">*</span></label>
-              <input id="name" name="name" type="text" required autocomplete="name" placeholder="Jane Chen"
+              <input id="name" name="name" type="text" required maxlength="100" autocomplete="name" placeholder="Jane Chen"
                      class="w-full rounded-xl bg-ink border border-white/10 px-4 py-3 text-white placeholder-slate-600 focus:border-gold focus:ring-1 focus:ring-gold outline-none transition" />
             </div>
             <div>
               <label for="email" class="block text-sm font-medium text-slate-300 mb-2">Email <span class="text-gold">*</span></label>
-              <input id="email" name="email" type="email" required autocomplete="email" placeholder="jane@email.com"
+              <input id="email" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="jane@email.com"
                      class="w-full rounded-xl bg-ink border border-white/10 px-4 py-3 text-white placeholder-slate-600 focus:border-gold focus:ring-1 focus:ring-gold outline-none transition" />
             </div>
             <div>
               <label for="phone" class="block text-sm font-medium text-slate-300 mb-2">Phone <span class="text-gold">*</span></label>
-              <input id="phone" name="phone" type="tel" required autocomplete="tel" placeholder="(416) 555-0136"
+              <input id="phone" name="phone" type="tel" required maxlength="30" pattern="[0-9()+\-. ]{7,30}" title="Please enter a valid phone number" autocomplete="tel" placeholder="(416) 555-0136"
                      class="w-full rounded-xl bg-ink border border-white/10 px-4 py-3 text-white placeholder-slate-600 focus:border-gold focus:ring-1 focus:ring-gold outline-none transition" />
             </div>
             <div>
               <label for="offer-amount" class="block text-sm font-medium text-slate-300 mb-2">Proposed Offer (CAD)</label>
-              <input id="offer-amount" name="offer-amount" type="text" inputmode="numeric" placeholder="$ —"
+              <input id="offer-amount" name="offer-amount" type="text" inputmode="numeric" maxlength="20" placeholder="$ —"
                      class="w-full rounded-xl bg-ink border border-white/10 px-4 py-3 text-white placeholder-slate-600 focus:border-gold focus:ring-1 focus:ring-gold outline-none transition" />
             </div>
           </div>
 
           <div>
             <label for="message" class="block text-sm font-medium text-slate-300 mb-2">Your Offer Details or Inquiry</label>
-            <textarea id="message" name="message" rows="4" placeholder="Conditions, closing timeline, questions about the unit…"
+            <textarea id="message" name="message" rows="4" maxlength="2000" placeholder="Conditions, closing timeline, questions about the unit…"
                       class="w-full rounded-xl bg-ink border border-white/10 px-4 py-3 text-white placeholder-slate-600 focus:border-gold focus:ring-1 focus:ring-gold outline-none transition"></textarea>
           </div>
 
